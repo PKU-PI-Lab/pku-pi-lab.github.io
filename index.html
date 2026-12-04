@@ -448,10 +448,18 @@
         <!-- 使用MLA索引 -->
         <section class="publications" id="publications">
             <h2 class="section-title">📚 <span class="en">Selected Publications</span><span class="zh">部分论文</span></h2>
-            <p class="pub-hint"><span class="en">* Corresponding author. Full and up-to-date list available upon request.</span><span class="zh">* 通讯作者。完整最新列表可来函索取。</span></p>
 
             <h3 class="pub-group"><span class="en"></span><span class="zh"></span></h3>
-            <div class="paper-list"> 
+            <div class="paper-list" id="publicationList">
+                
+                <div class="paper-card">
+                    <div class="paper-info">
+                        <p class="paper-cite">C. Yuan et al., "<strong>Open X-Tactile: Toward Generalist Tactile Policies through Large-Scale Community Datasets</strong>," <em>arXiv preprint arXiv</em>, 2026.</p>
+                        <p class="paper-links"><a href="https://open-x-tactile.github.io/" target="_blank" rel="noopener">Project</a></p>
+                        <p class="paper-note"><span class="en">Open X-Tactile (OXT) uses a shared data representation and standardized checks to unify 99 tactile datasets spanning 498,395 trajectories, over 421 million frames, and 6,004 source-defined tasks for joint policy training across sensors and embodiments.</span><span class="zh">Open X-Tactile（OXT）通过统一数据表示和标准化校验流程，整合了来自不同传感器和操作平台的 99 个触觉数据集，涵盖 498,395 条轨迹、超过 4.21 亿帧和 6,004 项源数据集定义的任务，为通用触觉策略的联合训练提供数据基础。</span></p>
+                    </div>
+                    <div class="paper-figure"><img src="images/pubs/pub_oxt.png" alt="Open X-Tactile system" loading="lazy"></div>
+                </div>
 
                 <div class="paper-card">
                     <div class="paper-info">
@@ -468,7 +476,7 @@
                         <p class="paper-links"><a href="https://arxiv.org/abs/2610.19604" target="_blank" rel="noopener">Paper</a><a href="https://forcebench-platform.github.io/" target="_blank" rel="noopener">Project</a></p>
                         <p class="paper-note"><span class="en">Introduces ForceBench, a unified benchmark comparing six methods for integrating six-axis wrist-force feedback, demonstrating that Prompt Fusion improves the average robotic manipulation success rate from 23.25% to 35.31% in simulation and from 40.00% to 63.00% in real-world tasks.</span><span class="zh">提出 ForceBench 力觉融合评测基准，通过对比六种六轴腕部力反馈融合技术，发现 Prompt Fusion 方法将机器人操作任务的平均成功率从 23.25% 提升至 35.31%（仿真），真实环境下从 40.00% 提升至 63.00%。</span></p>
                     </div>
-                    <div class="paper-figure"><img src="images/pubs/Edge_enabled_robot_sensing_com_20261028_155930_zq6u.png" alt="Edge-enabled robot sensing-communication-control framework" loading="lazy"></div>
+                    <div class="paper-figure"><img src="images/pubs/Edge_enabled_robot_sensing_com_20261028_155930_zq6u.png" alt="forcebench" loading="lazy"></div>
                 </div>
 
                 <div class="paper-card">
@@ -477,7 +485,7 @@
                         <p class="paper-links"><a href="https://arxiv.org/abs/2610.34147" target="_blank" rel="noopener">Paper</a><a href="https://github.com/LMD4790/PS-DLO" target="_blank" rel="noopener">Code</a></p>
                         <p class="paper-note"><span class="en">Proposes PS-DLO, a property- and spatially aware manipulation policy integrating contrastive image-text learning for physical property priors and SAM3-based future spatial feature distillation, achieving an average success rate of 68.9% across nine real-world deformable linear object manipulation tasks, outperforming the strongest baseline by 20.0 percentage points.</span><span class="zh">提出 PS-DLO 物理属性与空间感知融合策略，通过结合对比式图文学习提取物体属性先验，并利用 SAM3 进行未来空间特征蒸馏，在 9 项真实机器人柔性线状物体操作任务中实现 68.9% 的平均成功率，较最强基线提升 20.0 个百分点。</span></p>
                     </div>
-                    <div class="paper-figure"><img src="images/pubs/TRACE_framework_20261028_154843_k63h.png" alt="PS-DLO framework" loading="lazy"></div>
+                    <div class="paper-figure"><img src="images/pubs/pub_psdlo.png" alt="PS-DLO framework" loading="lazy"></div>
                 </div>
 
                 <div class="paper-card">
@@ -544,6 +552,9 @@
                 </div>
 
             </div>
+            <button class="papers-more" type="button" aria-controls="publicationList" aria-expanded="false" hidden>
+                <span class="en">Show more</span><span class="zh">查看更多</span>
+            </button>
         </section>
 
         <!-- ===== Teaching ===== -->
@@ -596,6 +607,27 @@
             applyLang(saved);
             btn.addEventListener('click', function () {
                 applyLang(body.classList.contains('lang-zh') ? 'en' : 'zh');
+            });
+        })();
+
+        // ===== Publications preview =====
+        (function () {
+            const list = document.getElementById('publicationList');
+            const extraPapers = Array.from(list.querySelectorAll('.paper-card')).slice(5);
+            if (!extraPapers.length) return;
+
+            const button = document.querySelector('#publications .papers-more');
+            extraPapers.forEach(paper => { paper.hidden = true; });
+            list.classList.add('is-collapsed');
+            button.hidden = false;
+
+            button.addEventListener('click', function () {
+                extraPapers.forEach(paper => { paper.hidden = false; });
+                list.classList.remove('is-collapsed');
+                button.setAttribute('aria-expanded', 'true');
+                extraPapers[0].tabIndex = -1;
+                extraPapers[0].focus({ preventScroll: true });
+                button.hidden = true;
             });
         })();
 
