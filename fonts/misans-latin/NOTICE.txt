@@ -1,0 +1,6 @@
+MiSans Latin by Xiaomi
+Official source: https://hyperos.mi.com/font/details/latin
+Download: https://hyperos.mi.com/font-download/MiSans_Latin.zip
+Original WOFF2 files used without modification. See MiSans-License.pdf.
+
+Copyright © 2020-2024  Beijing Xiaomi Mobile Software Co.,Ltd. All Rights Reserved.
