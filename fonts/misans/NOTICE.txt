@@ -1,0 +1,6 @@
+MiSans by Xiaomi
+Official source: https://hyperos.mi.com/font/details/sc
+Download: https://hyperos.mi.com/font-download/MiSans.zip
+Original WOFF2 files used without modification. See MiSans-License.pdf.
+
+Copyright © 2020-2025 Beijing Xiaomi Mobile Software Co.,Ltd. All Rights Reserved.

@@ -39,11 +39,41 @@
 }
 @font-face {
     font-family: "MiSans Latin";
-    src: url("fonts/misans-latin/MiSansLatin-Bold.woff2") format("woff2");
+    src: url("fonts/misans-latin/MiSansLatin-Demibold.woff2") format("woff2");
     font-style: normal;
     font-weight: 700;
     font-display: swap;
     unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F;
+}
+
+/* Official MiSans Chinese webfonts; license: fonts/misans-latin/MiSans-License.pdf. */
+@font-face {
+    font-family: "MiSans";
+    src: url("fonts/misans/MiSans-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "MiSans";
+    src: url("fonts/misans/MiSans-Medium.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: "MiSans";
+    src: url("fonts/misans/MiSans-Semibold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: "MiSans";
+    src: url("fonts/misans/MiSans-Demibold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
 }
 
 :root {
@@ -56,7 +86,8 @@
     --line: #e5e0dc;
     --bg-warm: #faf9f7;
     --serif: "MiSans Latin", Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
-    --sans: "MiSans Latin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --heading-sans: "MiSans Latin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --sans: "MiSans Latin", "MiSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 /* ========== Base ========== */
@@ -77,6 +108,16 @@ body {
     color: var(--ink);
     background: #fff;
     font-size: 15px;
+}
+
+/* Preserve heading fonts while Chinese body text uses MiSans. */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--heading-sans);
+}
+
+/* Chinese text outside headings, including the navigation and footer. */
+:where(.zh, .nav-brand-cn):not(h1, h2, h3, h4, h5, h6):not(h1 *, h2 *, h3 *, h4 *, h5 *, h6 *) {
+    font-family: var(--sans);
 }
 
 /* Prevent native image dragging while preserving clicks and touch gestures. */
@@ -130,6 +171,7 @@ a:hover {
 
 .nav-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.6rem;
 }
 
@@ -504,6 +546,11 @@ h3 .zh {
     transform: scale(1.25);
 }
 
+/* ========== Community Contributions ========== */
+.community-section {
+    margin-bottom: 2.2rem;
+}
+
 /* ========== Publications ========== */
 .pub-hint {
     font-size: 0.85rem;
@@ -806,7 +853,7 @@ h3 .zh {
 }
 
 /* 庞智博照片：鼠标悬停时隐藏光标，移开后恢复。 */
-.pi-grid .member-card img[src="images/people/庞智博.jpg"] {
+.pi-grid .member-card img[src="images/people/zhibo_pang.jpg"] {
     cursor: none;
 }
 
